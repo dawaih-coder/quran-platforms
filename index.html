@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html dir="rtl" lang="ar">
 <head>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0f4c3a">
 <base target="_top">
 <meta charset="UTF-8">
 <title>منصّات معلّم القرآن</title>
@@ -263,6 +265,11 @@ button{font-family:'Tajawal',sans-serif}
       if (el.textContent === '…') el.textContent = 'غير متاح الآن';
     });
 })();
+</script>
+ <script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js');
+  }
 </script>
 </body>
 </html>
