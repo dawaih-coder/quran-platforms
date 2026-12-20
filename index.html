@@ -243,13 +243,6 @@ button{font-family:'Tajawal',sans-serif}
     }, { passive: true });
   });
 
-  var conn = navigator.connection || {};
-  if (!conn.saveData && window.innerWidth > 768) {
-    window.addEventListener('load', function () {
-      P.forEach(function (p, k) { setTimeout(function () { loadPlatform(p.id); }, 3000 + k * 3000); });
-    });
-  }
-
   /* ===== العدّاد ===== */
   var el = $('totalUsersCount');
   function countTo(n) {
@@ -257,10 +250,18 @@ button{font-family:'Tajawal',sans-serif}
     (function f(t) { var p = Math.min((t - t0) / 900, 1); el.textContent = ar(Math.round(n * p)); if (p < 1) requestAnimationFrame(f); })(t0);
   }
   try { var c = localStorage.getItem('tu'); if (c) countTo(+c); } catch (e) {}
-  google.script.run
-    .withSuccessHandler(function (n) { countTo(n); try { localStorage.setItem('tu', n); } catch (e) {} })
-    .withFailureHandler(function () { if (el.textContent === '…') el.textContent = 'غير متاح الآن'; })
-    .getTotalUsersFromAllPlatforms();
+
+  fetch('https://script.google.com/macros/s/AKfycbwN1y4Yi9Zspngt8Bv3OF9A9JQ2U4TAj7627cCOm5fYy0Mxo3YWQjBE7hzi9mNt8szcPg/exec?api=count')
+    .then(function (r) { return r.json(); })
+    .then(function (d) {
+      if (d && d.count != null) {
+        countTo(d.count);
+        try { localStorage.setItem('tu', d.count); } catch (e) {}
+      }
+    })
+    .catch(function () {
+      if (el.textContent === '…') el.textContent = 'غير متاح الآن';
+    });
 })();
 </script>
 </body>
